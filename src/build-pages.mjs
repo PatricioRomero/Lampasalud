@@ -19,12 +19,15 @@ const TEL = TEL1;                                     // teléfono principal del
 const CONTACTOS = `Teléfonos ${TEL1} o ${TEL2} · WhatsApp ${TEL_WA} (solo mensajes)`;
 const EMAIL = 'centromedicolampasalud@gmail.com';
 /* Datos del centro, centralizados: para corregirlos, cambiar solo aquí.
-   PENDIENTE: confirmar el nombre exacto del centro comercial ("Strip Center Lampa" o "Street Center Lampa"). */
+   Dirección confirmada. */
 const CENTRO_COMERCIAL = 'Strip Center Lampa';
 const DIRECCION = `Av. Barros Luco 1980, Local 1, ${CENTRO_COMERCIAL}`;
 const HORARIO_CORTO = 'Lun a Jue 8:30-17:30 · Vie 8:30-15:30 · Sáb 8:30-12:30';
 const HORARIO_LARGO = 'lunes a jueves de 08:30 a 17:30, viernes de 08:30 a 15:30 y sábado de 08:30 a 12:30';
-const MAPS = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3334.34842186847!2d-70.8753232!3d-33.2841443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662b9a7c5b144bd%3A0xc3b82df28399e289!2sBarros%20Luco%201980%2C%20Lampa%2C%20Regi%C3%B3n%20Metropolitana!5e0!3m2!1ses!2scl!4v1700000000000!5m2!1ses!2scl';
+const LATITUD = -33.283926;
+const LONGITUD = -70.8726991;
+const MAPS = `https://maps.google.com/maps?q=${LATITUD},${LONGITUD}&amp;z=17&amp;hl=es&amp;output=embed`;
+const MAPS_ENLACE = `https://www.google.com/maps/search/?api=1&query=${LATITUD},${LONGITUD}`;
 const GA_ID = 'G-LSG4TNYGV'; // propiedad GA4 de Lampa Salud (nunca estuvo instalada en el sitio)
 /* Metricool: script de seguimiento de la web (be.js). Se inserta sin modificar,
    tal como lo entrega Metricool en "Conexión con la Web". El hash identifica la marca. */
@@ -489,8 +492,8 @@ const BIZ_LD = {
     addressRegion: 'Región Metropolitana',
     addressCountry: 'CL',
   },
-  geo: { '@type': 'GeoCoordinates', latitude: -33.2841443, longitude: -70.8753232 },
-  hasMap: MAPS_CID,
+  geo: { '@type': 'GeoCoordinates', latitude: LATITUD, longitude: LONGITUD },
+  hasMap: MAPS_ENLACE,
   // Vincula la entidad del sitio con la ficha real de Google Maps
   sameAs: [
     MAPS_CID,
@@ -738,7 +741,9 @@ const contenido = index.slice(heroIdx, footerIdx)
   .replace(/\(Chat\)/g, '(WhatsApp, solo mensajes)')
   .replace(/\+56 9 7166 4300/g, TEL1)
   .replace(/\+56 9 3218 7269/g, TEL2)
-  .replace(/\s*<p class="text-gray-600">\+56 9 3272 0144<\/p>/g, '');
+  .replace(/\s*<p class="text-gray-600">\+56 9 3272 0144<\/p>/g, '')
+  .replace(/<iframe src="https:\/\/(?:www\.)?(?:google\.com|maps\.google\.com)\/maps[^"]*"/g, () => '<iframe src="' + MAPS + '"')
+  .replace(/(Ubicación<\/h4><p class="text-gray-600 mt-1">)[\s\S]*?(<br>)/g, (_, a, b) => a + DIRECCION + b);
 const scripts = index.slice(afterFooterIdx + '</footer>'.length, index.indexOf('</body>')); // whatsapp + scripts
 
 const homeLd = JSON.stringify({
@@ -796,7 +801,7 @@ write('llms.txt', `# Lampa Salud — Centro de Diagnóstico por Imagen
 - Teléfono / WhatsApp: ${TEL}
 - Correo: ${EMAIL}
 - Horario: ${HORARIO_LARGO} (domingos ocasionales 9:00–13:00, anunciados en redes)
-- Coordenadas: -33.2841443, -70.8753232
+- Coordenadas: ${LATITUD}, ${LONGITUD}
 
 ## Páginas principales
 - [Inicio](${SITE}/): presentación del centro y sus servicios

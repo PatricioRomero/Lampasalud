@@ -10,7 +10,7 @@
 - Teléfono / WhatsApp: +56 9 7166 6300
 - Correo: centromedicolampasalud@gmail.com
 - Horario: lunes a jueves de 08:30 a 17:30, viernes de 08:30 a 15:30 y sábado de 08:30 a 12:30 (domingos ocasionales 9:00–13:00, anunciados en redes)
-- Coordenadas: -33.2841443, -70.8753232
+- Coordenadas: -33.283926, -70.8726991
 
 ## Páginas principales
 - [Inicio](https://lampasalud.cl/): presentación del centro y sus servicios
